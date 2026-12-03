@@ -1,0 +1,6 @@
+# Fichier de tracking trop volumineux pour GitHub (363 Mo)
+tracking-produced.jsonl
+
+# Cache Python
+__pycache__/
+*.pyc
