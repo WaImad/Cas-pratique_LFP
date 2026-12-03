@@ -265,35 +265,43 @@ def chart_physical(path):
 # ═══════════════════════════════════════════════════════════════════════════
 #  Assemblage du PDF
 # ═══════════════════════════════════════════════════════════════════════════
+FONT = "dejavu"  # alias pour le PDF
+
 class MatchReport(FPDF):
+    def __init__(self):
+        super().__init__()
+        # Police Unicode pour supporter les caractères polonais etc.
+        self.add_font("dejavu", "", "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf", )
+        self.add_font("dejavu", "B", "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", )
+        self.add_font("dejavu", "I", "/usr/share/fonts/truetype/dejavu/DejaVuSans-Oblique.ttf", )
+
     def footer(self):
         self.set_y(-10)
-        self.set_font("Helvetica", "I", 6.5)
+        self.set_font(FONT, "I", 6.5)
         self.set_text_color(150, 150, 150)
         self.cell(0, 8, "Données Opta & Genius Sports — LIGUE 1+ © 2026 LFP — Imad FARSI", align="C")
 
     def blue_header(self):
-        # Barre bleue dégradée
         self.set_fill_color(6, 63, 192)
         self.rect(0, 0, 210, 3, "F")
         self.set_fill_color(8, 95, 255)
         self.rect(0, 3, 210, 25, "F")
 
-        self.set_font("Helvetica", "B", 16)
+        self.set_font(FONT, "B", 16)
         self.set_text_color(255, 255, 255)
         self.set_xy(15, 5)
         self.cell(130, 8, "RAPPORT DE MATCH")
 
-        self.set_font("Helvetica", "", 9.5)
+        self.set_font(FONT, "", 9.5)
         self.set_xy(15, 14)
         self.cell(130, 7, "Stade Rennais FC  2 - 2  Paris Saint-Germain")
 
-        self.set_font("Helvetica", "", 7)
+        self.set_font(FONT, "", 7)
         self.set_text_color(200, 210, 230)
         self.set_xy(15, 21)
         self.cell(0, 5, "23 août 2026 · Roazhon Park · J1 · Ligue 1 McDonald's 2026/2027")
 
-        self.set_font("Helvetica", "B", 11)
+        self.set_font(FONT, "B", 11)
         self.set_text_color(255, 255, 255)
         self.set_xy(155, 9)
         self.cell(40, 10, "LIGUE 1+", align="R")
@@ -302,13 +310,13 @@ class MatchReport(FPDF):
         self.set_fill_color(8, 95, 255)
         self.rect(15, y, 3, 7, "F")
         self.set_xy(20, y)
-        self.set_font("Helvetica", "B", 11)
+        self.set_font(FONT, "B", 11)
         self.set_text_color(8, 95, 255)
         self.cell(0, 7, text)
 
     def fig_caption(self, x, y, w, text):
         self.set_xy(x, y)
-        self.set_font("Helvetica", "I", 6.5)
+        self.set_font(FONT, "I", 6.5)
         self.set_text_color(130, 130, 130)
         self.cell(w, 4, text, align="C")
 
@@ -378,7 +386,7 @@ def generate():
 
     # Buteurs
     pdf.set_xy(15, 30)
-    pdf.set_font("Helvetica", "", 7.5)
+    pdf.set_font(FONT, "", 7.5)
     pdf.set_text_color(100, 100, 100)
     pdf.cell(180, 5,
              "Buts : 8' Szymański · 37' Lepaul  |  70' F. Torres · 81' F. Torres — Mi-temps : 2-0",
@@ -423,7 +431,7 @@ def generate():
     )
 
     pdf.set_xy(15, 129)
-    pdf.set_font("Helvetica", "", 8)
+    pdf.set_font(FONT, "", 8)
     pdf.set_text_color(50, 50, 50)
     pdf.multi_cell(180, 4.2, text_p1)
 
@@ -438,7 +446,7 @@ def generate():
 
     # Info joueur
     pdf.set_xy(15, 17)
-    pdf.set_font("Helvetica", "", 8)
+    pdf.set_font(FONT, "", 8)
     pdf.set_text_color(100, 100, 100)
     pdf.cell(180, 4, "#21 · Milieu de terrain · Stade Rennais FC · 31 ans · France")
 
@@ -478,7 +486,7 @@ def generate():
     )
 
     pdf.set_xy(15, 109)
-    pdf.set_font("Helvetica", "", 8)
+    pdf.set_font(FONT, "", 8)
     pdf.set_text_color(50, 50, 50)
     pdf.multi_cell(180, 4.2, text_p2)
 
